@@ -2,7 +2,9 @@
 
 > Use a Cardputer ADV and a touch TFT to control an XFCE desktop running in GitHub Codespaces.
 
-CS OS was used on the development Codespace. The public bootstrap still needs an end-to-end test on a fresh Codespace. Audio can drop out and video can slow down when the desktop is busy.
+CS OS pairs native ESP-IDF firmware with a Python host in GitHub Codespaces.
+Desktop input, playback, microphone and headphone output have been used on the
+development hardware. Streaming can degrade under load; BLE integration is unfinished.
 
 ## Project
 

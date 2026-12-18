@@ -47,7 +47,7 @@
     <section class="hero" aria-labelledby="project-title">
       <div>
         <h1 id="project-title">Cardputer<br>CodeSpace OS</h1>
-        <p class="intro">Use a Cardputer ADV to control an XFCE desktop running in GitHub Codespaces. The external touch TFT shows Linux. The Cardputer’s built-in screen shows keyboard and pointer controls.</p>
+        <p class="intro">Use a Cardputer ADV to control an XFCE desktop running in GitHub Codespaces. The external touch TFT shows Linux. The Cardputer’s built-in screen shows session status and local controls.</p>
         <div class="actions">
           <a class="button" href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/SETUP.md">Install CS OS <span aria-hidden="true">↗</span></a>
           <a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/CONTROLLI.md">Read the controls guide</a>
@@ -55,24 +55,24 @@
       </div>
       <figure class="desktop">
         <img src="assets/desktop-xfce.png" width="640" height="480" alt="XFCE desktop with the applications menu and settings window open">
-        <figcaption><span>XFCE on the development Codespace</span><span>640 × 480</span></figcaption>
+        <figcaption><span>XFCE desktop example (legacy capture)</span><span>640 × 480</span></figcaption>
       </figure>
     </section>
     <section class="section controls" aria-labelledby="controls-title">
       <div>
         <h2 id="controls-title">On the Cardputer</h2>
         <p>Tap <kbd>Opt</kbd> to switch between typing and pointer controls. Use the stylus to click on the TFT.</p>
-        <p class="caption">Firmware previews with simulated session data.</p>
+        <p>Hold <kbd>Opt</kbd> to open local settings while Linux remains on the TFT.</p>
       </div>
       <div class="screens">
-        <figure>
-          <img src="assets/hud-write.png" width="240" height="135" alt="Scrivi tab with typing shortcuts and modifier status">
-          <figcaption><span lang="it">Scrivi</span> / Typing</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/hud-control.png" width="240" height="135" alt="Controlla tab with pointer, pan, zoom, and scroll controls">
-          <figcaption><span lang="it">Controlla</span> / Pointer and view</figcaption>
-        </figure>
+        <div>
+          <h3>Type</h3>
+          <p>Send text and keyboard shortcuts to Linux.</p>
+        </div>
+        <div>
+          <h3>Control</h3>
+          <p>Move the pointer, scroll and pan the desktop view. The controls guide lists the keys.</p>
+        </div>
       </div>
     </section>
     <section class="section details" aria-label="Setup and development">
@@ -81,13 +81,14 @@
         <p>A Cardputer ADV, a 2.8-inch TFT with XPT2046 touch wired for V2, a USB data cable, and access to GitHub Codespaces.</p>
         <ul>
           <li><a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/CABLAGGIO-V2.md">V2 wiring diagram</a></li>
+          <li><a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/README.md">All guides: install, use and develop</a></li>
           <li><a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/VERSIONI.md#historical-source-packages">Historical source packages</a></li>
         </ul>
       </div>
       <div>
         <h2>Work in progress</h2>
-        <p>I maintain CS OS on my own. Audio can drop out, and video slows down when the desktop is busy. The public bootstrap still needs an end-to-end test on a fresh Codespace.</p>
-        <p>If you’d like to work on audio, video performance, or setup, see the <a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/CONTRIBUTING.md">contribution guide</a>.</p>
+        <p>CS OS is in active development. Desktop input, playback, microphone recording and headphone output have been exercised on the development hardware. Audio and video can degrade under load. Bluetooth integration is unfinished.</p>
+        <p>For build instructions, tests and ways to contribute, see the <a href="https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/CONTRIBUTING.md">contribution guide</a>.</p>
       </div>
     </section>
   </main>

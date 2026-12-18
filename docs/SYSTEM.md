@@ -8,7 +8,7 @@ their measurements are listed separately in [Versions](VERSIONI.md).
 | Component | Selected configuration |
 | --- | --- |
 | Device | M5Stack Cardputer ADV, ESP32-S3, 8 MiB flash, no PSRAM. |
-| External display | 320 Ã— 240 ILI9341 TFT with XPT2046 touch and [V2 wiring](CABLAGGIO-V2.md). |
+| External display | 320 x 240 ILI9341 TFT with XPT2046 touch and [V2 wiring](CABLAGGIO-V2.md). |
 | Firmware | Native ESP-IDF 5.4.4; the official SDK commit is checked by `tools/setup_idf.ps1`. |
 | M5Stack components | M5GFX 0.2.15 and M5Unified 0.2.10, pinned as Git submodules. |
 | Image decoder | Vendored JPEGDEC 1.8.5; its source hashes and licenses are retained. |

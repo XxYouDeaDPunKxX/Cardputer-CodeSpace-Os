@@ -13,13 +13,13 @@ temporary=$(mktemp -d)
 trap 'rm -rf -- "$temporary"' EXIT
 install -d "$destination" /usr/local/share/applications
 
-curl --fail --location --retry 3 \
+curl --proto "=https" --proto-redir "=https" --fail --location --retry 3 \
   https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_157.0.8103.38-1_amd64.deb \
   --output "$temporary/chrome.deb"
 printf '%s  %s\n' a62b277dc03da2cff50cc04589deb66f6875be339c066d46adb49b49eedb629d "$temporary/chrome.deb" | sha256sum --check --status
 DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "$temporary/chrome.deb"
 
-curl --fail --location --retry 3 \
+curl --proto "=https" --proto-redir "=https" --fail --location --retry 3 \
   https://github.com/pencil2d/pencil/releases/download/v0.7.2/pencil2d-linux-amd64-v0.7.2.AppImage \
   --output "$destination/Pencil2D-0.7.2.AppImage"
 printf '%s  %s\n' 4034b036258b6a13d4540911ebce085f31ee18a9dacf438845ac71998d42ff91 "$destination/Pencil2D-0.7.2.AppImage" | sha256sum --check --status

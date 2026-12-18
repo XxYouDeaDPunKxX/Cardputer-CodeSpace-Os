@@ -43,11 +43,12 @@ int main(){
     CHECK(output.find("save_us=321 saves=1 save_result_mask=4 ")!=std::string::npos);
     CHECK(output.find("received=360 arrival_gap_us=80000 worker_gap_us=80000 i2s_write_us=17 buffer_min=40 buffer_max=80 slot_wait_us=12 queue_wait_us=13 draw_us=14 frames=1 tiles=2 wanted=1 remote=2 error=3 ")!=std::string::npos);
     CHECK(output.find("draw_sum_us=18 jpeg_decode_us=15 dma_wait_us=16 minimum_internal_bytes=234 dma_free=123 dma_largest=111 ws_poll_max_us=unknown ws_data_callbacks=1 ")!=std::string::npos);
-    CHECK(output.find("packets=7 playback_drops=8 capture_drops=9 gaps=10 limited=4 mic_process_max_us=18 heap=456 largest=333 mic_limited=5"
+    const char* packetCounters="packets=7 playback_drops=8 capture_drops=9 gaps=10 limited=4 mic_process_max_us=18 heap=456 largest=333 mic_limited=5"
 #if CONFIG_CSOS_MICROPHONE_TRACE
         " trace_drops=19"
 #endif
-        " overflow=11 stack_bytes=789 ")!=std::string::npos);
+        " overflow=11 stack_bytes=789 ";
+    CHECK(output.find(packetCounters)!=std::string::npos);
     CHECK(output.find("admitted_samples=960 rejected_samples=240 rejected_packets=1 trimmed_samples=1072 trim_events=1 consumed_samples=128 silence_samples=128 render_cycles=2 written_samples=128 disabled_samples=64 playback=0 negotiated=0")!=std::string::npos);
     CHECK(output.find("run=1 batch=1 row=1 start_us=0 ")!=std::string::npos);
     CHECK(output.find("drops=0\n")!=std::string::npos && output.find("drops=3\n")!=std::string::npos);

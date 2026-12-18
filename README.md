@@ -11,6 +11,21 @@ local status and controls available while you work.
 
 [Install](#install-cs-os) · [Controls](#use-the-desktop) · [Contribute](#status-and-contributing) · [All guides](docs/README.md)
 
+## Screens
+
+| Linux desktop on the external TFT | Home before connecting (320 x 240) |
+| --- | --- |
+| ![XFCE desktop example](docs/images/desktop-xfce.png) | ![Current Home with sample network and desktop-ready status](docs/images/current-ready.png) |
+
+*The Linux image is a legacy desktop capture; the current version retains that
+profile. Device images below and above come from the current firmware's actual
+C++ renderers with synthetic data. They are previews, not hardware photographs
+or performance measurements.*
+
+| Built-in display: Type | Built-in display: Control | Quick controls |
+| --- | --- | --- |
+| ![Current Type mode with keyboard and modifier hints](docs/images/current-hud-operational-type.png) | ![Current Control mode with pointer, pan, zoom and scroll hints](docs/images/current-hud-operational-control.png) | ![Current quick menu for microphone, playback, audio levels and tools](docs/images/current-hud-session-controls.png) |
+
 ## What you can do
 
 - Use a Linux desktop with a browser, office applications, editors, drawing and
@@ -27,11 +42,6 @@ local status and controls available while you work.
 The project is in active development. Audio and video can degrade under load.
 Bluetooth integration is unfinished and does not yet provide a working Linux
 adapter. See [known limitations](docs/TROUBLESHOOTING.md).
-
-![XFCE menu and settings on the remote desktop](docs/images/desktop-xfce.png)
-
-*XFCE desktop example from the previous version, at 640 x 480. The current
-version retains the desktop profile; the Cardputer's menus now use English.*
 
 ## What you need
 

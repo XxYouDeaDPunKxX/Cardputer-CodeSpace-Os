@@ -1,4 +1,5 @@
 #include "csos/access_setup.hpp"
+#include "csos/text_copy.hpp"
 #include <cstring>
 namespace csos {
 namespace {
@@ -101,7 +102,7 @@ AccessView AccessSetup::view(bool inSession) const {
     AccessView out; out.identity=identity_; out.outcome=outcome_; out.inSession=inSession;
     if(identity_.page==AccessPage::Editing) {
         const auto metadata=info(identity_.field);
-        std::strncpy(out.title,metadata.title,sizeof out.title-1); std::strncpy(out.label,metadata.label,sizeof out.label-1);
+        copyText(out.title,metadata.title); copyText(out.label,metadata.label);
         out.secret=metadata.secret; out.revealed=editor_.visible();
         const auto length=std::strlen(buffer_); const auto count=length<65?length:65;
         for(unsigned i=0;i<count;++i) out.value[i]=buffer_[length-count+i];
@@ -116,8 +117,8 @@ AccessView AccessSetup::view(bool inSession) const {
             return out;
         }
         const char* title=group_==AccessGroup::Github?"Save GitHub access?":group_==AccessGroup::Service?"Save service access?":"Save desktop code?";
-        std::strncpy(out.title,title,sizeof out.title-1);
-        std::strncpy(out.label,group_==AccessGroup::Github?"Codespace name and token":group_==AccessGroup::Service?"Service user and password":"Used on the next connection",sizeof out.label-1);
+        copyText(out.title,title);
+        copyText(out.label,group_==AccessGroup::Github?"Codespace name and token":group_==AccessGroup::Service?"Service user and password":"Used on the next connection");
     } else if(identity_.page==AccessPage::Result) {
         const char* title="Access settings"; const char* label="Previous credentials kept";
         switch(outcome_) {
@@ -140,7 +141,7 @@ AccessView AccessSetup::view(bool inSession) const {
             break;
         default: break;
         }
-        std::strncpy(out.title,title,sizeof out.title-1); std::strncpy(out.label,label,sizeof out.label-1);
+        copyText(out.title,title); copyText(out.label,label);
     }
     return out;
 }

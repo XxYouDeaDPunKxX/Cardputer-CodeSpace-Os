@@ -37,6 +37,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "csos/text_copy.hpp"
 #include "sdkconfig.h"
 #if CONFIG_CSOS_BLE_TRIAL
 #include "csos/ble_trial_device.hpp"
@@ -296,7 +297,7 @@ struct Application final : RemoteInputPort {
         if(deviceRecovery.active())return deviceRecovery.view(localState.inSession());
         auto frame=localState.frame(now);
         if(homeFeedback)if(auto* homeView=std::get_if<HomeView>(&frame))
-            std::strncpy(homeView->notice,homeFeedback,sizeof homeView->notice-1);
+            copyText(homeView->notice,homeFeedback);
         if(auto* view=std::get_if<MenuView>(&frame)) {
             applyAudioMenuStatus(*view,{audio.healthy,audio.negotiated,audio.captureActive,audio.hostReady,
                 audio.volume,audio.micDb,audio.outputDb,audio.error});

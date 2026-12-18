@@ -9,7 +9,9 @@ CalibrationCaptureEvent CalibrationCapture::sample(const RawTouch& observation) 
     using Event=CalibrationCaptureEvent;
     if(finished_)return Event::None;
     if(!observation.contact) {
-        if(!seen_ || ++released_<3)return Event::None;
+        if(!seen_)return Event::None;
+        ++released_;
+        if(released_<3)return Event::None;
         if(!accepted()) { reset();return Event::Retry; }
         finished_=true;return Event::Complete;
     }

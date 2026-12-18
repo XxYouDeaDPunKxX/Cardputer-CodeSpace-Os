@@ -19,7 +19,7 @@ LocalFrame LocalApplication::frame(std::uint32_t now) const {
     case Focus::Guide:return guide_.view();
     case Focus::Menu: {
         auto view=menuView(navigation_,context(now));
-        if(busy_) std::strcpy(view.notice,"Wait for the Codespace status check");
+        if(busy_) copyText(view.notice,"Wait for the Codespace status check");
         return view;
     }
     case Focus::Access: return access_.view(inSession_);

@@ -70,12 +70,35 @@ static void audio_errors_do_not_replace_the_controls_the_user_is_looking_for() {
         if(error)CHECK(view.rows[0].detail[0]);
     }
 }
+static void recomposed_device_details_clear_bytes_from_previous_values() {
+    MenuView reused;
+    const LocalAction actions[]{LocalAction::TftBrightness,LocalAction::Quality,LocalAction::Fps,LocalAction::Cursor};
+    for(unsigned i=0;i<4;++i) {
+        reused.rows[i].action=actions[i];
+        std::memset(reused.rows[i].detail,'X',sizeof reused.rows[i].detail);
+    }
+    DeviceMenuStatus status;
+    status.frameReady=true;
+    status.cursor=false;
+    applyDeviceMenuStatus(reused,status);
+    for(const auto& row:reused.rows) {
+        const auto* end=static_cast<const char*>(std::memchr(row.detail,0,sizeof row.detail));
+        CHECK(end);
+        for(auto* p=end+1;p<row.detail+sizeof row.detail;++p)CHECK(*p==0);
+    }
+    reused.rows[0].action=LocalAction::BlankTft;
+    status.externalDark=true;applyDeviceMenuStatus(reused,status);
+    status.externalDark=false;applyDeviceMenuStatus(reused,status);
+    CHECK(std::memcmp(reused.rows[0].detail,"On\0\0",4)==0);
+    CHECK(std::memcmp(reused.rows[3].detail,"Off\0\0",5)==0);
+}
 int main() {
+    recomposed_device_details_clear_bytes_from_previous_values();
     audio_errors_do_not_replace_the_controls_the_user_is_looking_for();
     snapshot_carries_both_model_and_navigation_identity();
     selected_window_follows_all_positions_with_bounded_strings();
     media_request_is_not_presented_as_proof_of_activity();
     confirmation_is_specific_and_closed_has_no_action_rows();
     starting_is_unavailable_during_linux_not_waiting_for_a_status_check();
-    std::puts("Local menu view: 5 bounded/identity/request-state/source-unavailable scenarios passed.");
+    std::puts("PASS local menu view: bounded strings, identities, request states and canonical recomposition.");
 }

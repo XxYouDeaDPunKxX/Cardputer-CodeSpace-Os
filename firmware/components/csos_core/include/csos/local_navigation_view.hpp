@@ -1,6 +1,7 @@
 #pragma once
 #include "csos/local_navigation.hpp"
 #include "csos/device_settings.hpp"
+#include "csos/text_copy.hpp"
 #include <array>
 #include <cstdio>
 #include <cstring>
@@ -43,16 +44,17 @@ inline void applyDeviceMenuStatus(MenuView& view, const DeviceMenuStatus& status
     }
     for (auto& row : view.rows) {
         if (row.action == LocalAction::TftBrightness || row.action == LocalAction::HudBrightness) {
+            std::memset(row.detail, 0, sizeof row.detail);
             std::snprintf(row.detail, sizeof row.detail, "%u%%", 10u * unsigned(
                 row.action == LocalAction::TftBrightness ? settings.tftBrightness : settings.hudBrightness));
         } else if (row.action == LocalAction::BlankTft) {
-            std::strcpy(row.detail, status.externalDark ? "Off" : "On");
+            copyText(row.detail, status.externalDark ? "Off" : "On");
         } else if (row.action == LocalAction::Quality) {
-            std::strcpy(row.detail, deviceQualityName(settings.quality));
+            copyText(row.detail, deviceQualityName(settings.quality));
         } else if (row.action == LocalAction::Fps) {
-            std::strcpy(row.detail, deviceFpsName(settings.fpsCap));
+            copyText(row.detail, deviceFpsName(settings.fpsCap));
         } else if (row.action == LocalAction::Cursor) {
-            std::strcpy(row.detail, status.frameReady ? (status.cursor ? "On" : "Off") : "Unknown");
+            copyText(row.detail, status.frameReady ? (status.cursor ? "On" : "Off") : "Unknown");
         }
     }
 }

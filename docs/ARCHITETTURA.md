@@ -35,6 +35,32 @@ though Setup prepares them together.
 | `.devcontainer` | Container image and create/start hooks. |
 | `tests`, `tools` | PC replays, codec checks and build/diagnostic entrypoints. |
 
+## Firmware concurrency
+
+Each adapter keeps an explicit owner for task, buffer and peripheral lifetimes.
+Atomics serve two different purposes:
+
+- Input/media telemetry, overflow counts and drop counts are independent
+  observations. Relaxed operations avoid publishing unrelated data; reading
+  several counters does not promise a coherent snapshot.
+- Ready/finished flags and mailbox states publish data or completed cleanup.
+  The producer writes the payload before its release operation; the consumer
+  reads it only after the matching acquire. Reset requires the owning lifecycle
+  to have stopped the producer. The decoder's acquire/release flag protects its
+  shared codec workspace.
+
+These contracts apply to the audio worker, RX episode mailbox, diagnostic
+console, microphone trace, admission probe and BLE trial. Their locks, task joins
+and queue ownership remain part of the contract. Replacing every atomic order
+with sequential consistency would not replace those lifetime rules. See the
+[C++ memory-order reference](https://en.cppreference.com/w/cpp/atomic/memory_order)
+when changing a handoff.
+
+Local view fields use fixed-capacity arrays. When replacing a displayed value,
+`copyText` terminates and clears the unused tail so repeated composition gives
+the same bytes. This matters because presenters compare views to avoid needless
+redraws. It does not require heap-backed strings or extra framebuffers.
+
 ## Startup and state
 
 The devcontainer installs dependencies and invokes the source bootstrap hooks.

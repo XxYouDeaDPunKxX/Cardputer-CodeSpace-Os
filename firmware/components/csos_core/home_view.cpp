@@ -1,6 +1,5 @@
 #include "csos/home_view.hpp"
-
-#include <cstring>
+#include "csos/text_copy.hpp"
 
 namespace csos {
 
@@ -30,7 +29,7 @@ HomeView homeView(const HomeState& state, std::uint32_t now, const char* network
     view.hostFresh = state.hostObservationFresh(now);
     view.desktopFresh = state.desktopObservationFresh(now);
     view.focus = focus;
-    if (network) std::strncpy(view.network, network, sizeof view.network - 1);
+    copyText(view.network, network);
     view.primaryEnabled = true;
     if (!view.online) {
         view.phase = HomePhase::Offline;

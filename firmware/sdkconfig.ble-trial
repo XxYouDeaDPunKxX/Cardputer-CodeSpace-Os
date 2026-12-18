@@ -1,0 +1,15 @@
+# Add after sdkconfig.daily-use. This is a diagnostic build, not a Linux adapter.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_CONTROLLER_ONLY=y
+CONFIG_BT_CONTROLLER_ENABLED=y
+CONFIG_BT_CTRL_HCI_MODE_VHCI=y
+# Diagnostic admission: preserve all roles, bound simultaneous activities.
+CONFIG_BT_CTRL_BLE_MAX_ACT=2
+CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y
+# Selected device SFDP[0x32]=0xF9 passes the pinned XMC suspend predicate.
+CONFIG_SPI_FLASH_AUTO_SUSPEND=y
+# CONFIG_SPI_FLASH_FORCE_ENABLE_XMC_C_SUSPEND is not set
+CONFIG_CSOS_BLE_TRIAL=y
+CONFIG_CSOS_ADMISSION_PROBE=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions-ble-trial.csv"

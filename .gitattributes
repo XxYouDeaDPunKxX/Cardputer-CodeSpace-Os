@@ -1,15 +1,21 @@
 * text=auto
-*.sh text eol=lf
-*.py text eol=lf
-*.json text eol=lf
-*.cpp text eol=lf
-*.h text eol=lf
-*.c text eol=lf
-*.hpp text eol=lf
 *.md text eol=lf
-*.ps1 text eol=lf
-*.ino text eol=lf
-*.csv text eol=lf
-*.cjs text eol=lf
-*.lock text eol=lf
-*.svg text eol=lf
+*.json text eol=lf
+*.sh text eol=lf
+
+# Keep formatter output stable on Windows checkouts.
+host/csos_host/*.py text eol=lf
+tools/*.py text eol=lf
+
+# Preserve the pinned upstream bytes used by the JPEGDEC provenance receipt.
+firmware/components/JPEGDEC/vendor/* -text -whitespace
+firmware/components/JPEGDEC/dsp/* -text -whitespace
+
+# Preserve the retained runtime bytes across Windows/Linux checkouts.
+# These retained inputs historically use CRLF; do not relabel the release.
+host/csos_host/view.py text eol=crlf
+host/linux-packages.json text eol=crlf
+host/presence_rpc.cjs text eol=crlf
+host/requirements.lock text eol=crlf
+desktop/** text eol=lf
+.devcontainer/Dockerfile text eol=lf

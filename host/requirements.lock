@@ -1,0 +1,20 @@
+# Executing source direct pins plus complete resolved bridge dependencies.
+# See docs/research/linux-environment-basis.md for distribution/source evidence.
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==50.0.2
+idna==3.20
+jwcrypto==1.6.2
+mss==10.2.0
+numpy==2.5.5
+pillow==12.3.0
+pycparser==3.12
+python-xlib==0.33
+redis==8.2.0
+requests==2.34.2
+six==1.17.0
+typing_extensions==4.16.0
+urllib3==2.8.0
+websockets==15.0.1
+websockify==0.13.0

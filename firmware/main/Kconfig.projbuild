@@ -1,0 +1,131 @@
+menu "CS OS application"
+
+config CSOS_PRIVATE_ACCESS_PRESET
+    bool "Use a private PC-generated first-install access preset"
+    default n
+    help
+        Requires tools/configure.py and its ignored private header. Seeds only
+        a missing access archive during application boot, using verified native
+        persistence. Existing manual/empty/invalid records are preserved.
+        Generated files and the configured firmware contain private credentials.
+
+config CSOS_USB_HEALTH
+    bool "Enable sparse numeric USB health observations"
+    depends on ESP_CONSOLE_USB_SERIAL_JTAG && !CSOS_MICROPHONE_TRACE && APPTRACE_DEST_NONE
+    default n
+    help
+        One bounded numeric record per2000ms from the application task. Reuses
+        the firmware-lifetime USB console2048/128 buffers; no new task/sample
+        queue or JTAG trace reservation. Busy stdout or USB discards the record
+        without waiting or retrying. Runtime overhead requires physical testing.
+
+config CSOS_MICROPHONE_TRACE
+    bool "Enable the source developer USB microphone diagnostic capture"
+    depends on ESP_CONSOLE_USB_SERIAL_JTAG
+    default n
+    help
+        Explicit source AUD6 raw-microphone/rendered-reference capture. Uses
+        a firmware-lifetime USB console driver, one548-byte queue and a separate
+        low-priority capture worker only on request with the microphone active.
+        USB buffer acceptance does not prove physical PC delivery.
+
+config CSOS_BLE_TRIAL
+    bool "Enable the manual controller-only BLE resource trial"
+    depends on CSOS_USB_HEALTH && BT_ENABLED && BT_CONTROLLER_ONLY && BT_CTRL_HCI_MODE_VHCI
+    default n
+    help
+        Diagnostic-only desktop HUD Start/Scan/Stop. A lazy retained worker owns
+        SDK operations and bounded VHCI observations. No pairing or Linux tunnel.
+        Keep the full desktop/audio workload; qualify heap and radio on hardware.
+
+config CSOS_ADMISSION_PROBE
+    bool "Enable bounded admission failure/window capture"
+    depends on CSOS_BLE_TRIAL && CSOS_USB_HEALTH
+    default n
+    help
+        Diagnostic-only allocation/write-failure mailboxes and phase minima.
+        Uses existing App/worker USB output. No packet log, payload or new task.
+
+config CSOS_UI_AUTOMATION
+    bool "Enable diagnostic PC-driven UI regression input"
+    depends on CSOS_USB_HEALTH && !CSOS_DEVICE_QUALIFICATION
+    default n
+    help
+        Test builds only. Bounded numeric down/up/query requests use the owned
+        USB console and real input/navigation/presentation loop. No new task,
+        queue or framebuffer. Observations contain view IDs and resources, not
+        field text. Never enable this diagnostic control in a release build.
+
+config CSOS_INPUT_TELEMETRY
+    bool "Enable the source developer input/session/status observations"
+    depends on APPTRACE_DEST_JTAG
+    default n
+    help
+        Numeric boot-scope input and TX counters, one-second session rows and
+        ten-second status through JTAG timeout0. No typed keys/credentials,
+        extra raw GPIO/register reads or new task. Runtime cost needs testing.
+
+config CSOS_MEDIA_TELEMETRY
+    bool "Enable the source developer aggregate media observations"
+    depends on APPTRACE_DEST_JTAG || CSOS_USB_HEALTH
+    default n
+    help
+        Existing worker aggregates numeric media/display/RX peaks and counts
+        at source 3000ms cadence. USB health builds reuse their timeout0 console;
+        otherwise output uses JTAG. No PCM, keys or credentials. Independent
+        exchanges are not a coherent snapshot; runtime overhead needs testing.
+
+config CSOS_RX_EPISODES
+    bool "Enable the source developer frozen RX audio gap episode"
+    depends on APPTRACE_DEST_JTAG
+    default n
+    help
+        One frozen numeric RX episode for playback arrival gaps of at least
+        80ms, consumed by the existing audio worker at source 3000ms cadence.
+        No PCM, keys or credentials. Native stream read-ahead and unavailable
+        WebSocket poll timing remain explicit. Runtime cost needs qualification.
+
+config CSOS_UI_TRACE
+    bool "Enable the source temporary developer UI stall trace"
+    depends on APPTRACE_DEST_JTAG && !CSOS_FPS_PROBE
+    default n
+    help
+        Best-effort numeric control/navigation boundary observations for five
+        seconds after a visual control change, with 500ms cycle cadence.
+        No keys, editor contents or credentials are recorded. Trace buffer
+        acceptance is not evidence of physical capture or measured overhead.
+
+config CSOS_FRAME_TRACE
+    bool "Enable the source developer frame/ACK/audio timing trace"
+    depends on APPTRACE_DEST_JTAG
+    default n
+    help
+        Optional fixed source trace rings with one writer per observation.
+        Dumps only after checked session release. Uses additional trace and
+        queue memory; SDK acceptance does not prove host capture or latency.
+
+config CSOS_FPS_PROBE
+    bool "Enable the source developer completed-frame FPS probe"
+    depends on APPTRACE_DEST_JTAG
+    default n
+    help
+        Optional best-effort JTAG application trace. Counts completed frames
+        and actual queued FPS-cap selections. SDK acceptance does not prove
+        host capture. Trace memory and runtime cost require qualification.
+
+config CSOS_DEVICE_QUALIFICATION
+    bool "Run the device qualification workload instead of the application"
+    default n
+    help
+        Builds the identified keyboard/TFT/touch qualification path. This does
+        not flash a device or qualify it by compilation alone.
+
+config CSOS_WSS_HOST
+    string "Configured desktop endpoint hostname"
+    default ""
+    help
+        Explicit hostname of this paired installation, without a scheme or
+        path. No credentials or previous installation values are imported.
+        The existing Codespace-name check uses its -8089.app.github.dev form.
+
+endmenu

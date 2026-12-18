@@ -1,10 +1,8 @@
 {
-  "wifi_ssid": "",
-  "wifi_password": "",
-  "wss_host": "your-codespace-8089.app.github.dev",
-  "bridge_user": "",
-  "bridge_password": "",
-  "cxl_pin": "",
-  "github_token": "",
-  "codespace_name": ""
+  "codespace_name": "your-codespace-name",
+  "wss_host": "your-codespace-name-8089.app.github.dev",
+  "github_token": "REPLACE_WITH_YOUR_TOKEN",
+  "bridge_user": "your-bridge-user",
+  "bridge_password": "REPLACE_WITH_YOUR_PASSWORD",
+  "cxl_pin": "REPLACE_WITH_YOUR_DESKTOP_PIN"
 }

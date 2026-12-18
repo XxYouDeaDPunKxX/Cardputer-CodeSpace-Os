@@ -1,16 +1,45 @@
 # Contributing
 
-CS OS is maintained by one person. If you want to work on the firmware, server, or Codespaces setup, these are the areas that need the most attention.
+CS OS is maintained by one person. Contributions to the firmware, Linux host,
+Codespaces setup and documentation are welcome. Read [Setup](docs/SETUP.md) for
+installation, [Architecture](docs/ARCHITETTURA.md) for responsibilities, and
+[Development](docs/DEVELOPMENT.md) for build and test commands.
 
-- **Audio continuity.** Playback still drops out during remote desktop sessions. Start with the client audio queues in `csos-client/DuplexAudio.cpp` or the PulseAudio path in `csos-client/server/csos_audio.py`.
-- **Video under load.** The picture sharpens after window movement, but the stream slows down when the desktop is busy. The [version notes](docs/VERSIONI.md) describe the renderer and server changes already tried. The earlier FPS measurement used a specific animated scene with audio off.
-- **Codespaces setup.** The current setup recreates the desktop profile used in development. Improvements to provisioning and profile setup on a fresh Codespace are welcome.
+## Report a problem
 
-The [setup guide](docs/SETUP.md) explains how to build and run CS OS. If you share logs while working on a change, remove credentials, private addresses, and environment identifiers.
+Describe what you expected, what happened, and the actions that reproduce it.
+Include the source revision, hardware/wiring, image-quality setting and whether
+playback or microphone capture was active. For a build problem, include the
+tool versions and the relevant error text.
 
-Run the video-quality tests from the repository root:
+Remove credentials, private addresses and environment identifiers from excerpts.
+Do not upload a configured firmware binary, private access header, raw capture
+or flash backup. See [Troubleshooting](docs/TROUBLESHOOTING.md) for first checks.
 
-```sh
-python -m pip install -r requirements-dev.txt
-python -m unittest discover -s csos-client/tests -p "test*quality*.py"
-```
+## Prepare a change
+
+Keep the change focused and explain the resulting behavior. Use the existing
+module responsible for it; avoid adding another owner for the same peripheral,
+session or Linux process. Add a regression test when correcting behavior that
+the PC suite can exercise.
+
+Run the relevant checks in Development. Firmware changes also need a build
+against the pinned dependencies. Record what you ran and what still needs
+hardware or Codespaces verification. Documentation-only changes need their
+commands, paths and links checked rather than an unrelated device flash.
+
+Desktop streaming must share the device with input, local status and audio.
+When changing that path, compare against the existing behavior and check the
+whole session. A video benchmark is a stress case; everyday desktop use remains
+the product goal. Coordinate a hardware check before treating PC timing results
+as a device performance improvement.
+
+## Current contribution areas
+
+- Fresh-install clarity and Codespaces bootstrap verification.
+- Display reconstruction and streaming under load without regressing input or audio.
+- Reproducible tests, cleanup and error recovery across firmware and Linux.
+- BLE resource qualification and Linux integration, which are still unfinished.
+
+Retain upstream attribution and license notices for adapted code. See
+[Third-party notices](THIRD_PARTY.md) before introducing or replacing a dependency.

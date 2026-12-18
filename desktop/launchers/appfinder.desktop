@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
-Name=Cerca applicazioni
+Name=Application Finder
 Exec=xfce4-appfinder
 Icon=system-search

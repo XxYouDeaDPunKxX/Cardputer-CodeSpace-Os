@@ -1,10 +1,12 @@
 {
-  "name": "Cardputer Code Space OS",
-  "image": "mcr.microsoft.com/vscode/devcontainers/universal@sha256:7d644a3e845e78e2175c9c265a383436c93ab740e77947bbcaff9592e39f7205",
+  "name": "M5Stack Cardputer Codespace Os",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
   "remoteUser": "codespace",
-  "forwardPorts": [
-    8089
-  ],
+  "runArgs": ["--tmpfs", "/run/cardputer-codespace-os:rw,nosuid,nodev,noexec,mode=1777,size=1m"],
+  "forwardPorts": [8089],
   "portsAttributes": {
     "8089": {
       "label": "CSOS authenticated bridge",
@@ -12,6 +14,6 @@
       "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "bash .devcontainer/setup.sh",
-  "postStartCommand": "bash .devcontainer/start.sh"
+  "postCreateCommand": ["/usr/bin/env", "PYTHONPATH=host", "PYTHONSAFEPATH=1", "python3.12", "-B", "-m", "csos_host.bootstrap", "create", "--source", ".", "--state", "/workspaces/.cardputer-codespace-os"],
+  "postStartCommand": ["/usr/bin/env", "PYTHONPATH=host", "PYTHONSAFEPATH=1", "python3.12", "-B", "-m", "csos_host.bootstrap", "start", "--source", ".", "--state", "/workspaces/.cardputer-codespace-os"]
 }

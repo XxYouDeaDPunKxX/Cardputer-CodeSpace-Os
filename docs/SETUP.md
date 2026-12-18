@@ -1,123 +1,200 @@
-# Setup and build
+# Install CS OS from source
 
-**Required hardware:** Cardputer ADV with the [V2 TFT and touch wiring](CABLAGGIO-V2.md). Check the pinout before flashing.
+This guide prepares both parts of CS OS: the Linux desktop in your GitHub
+Codespace and the firmware on your Cardputer ADV. Build them from the same
+checkout version. The previous Arduino/CXL client and server are a different
+pair; see [version and update notes](VERSIONI.md) before replacing them.
 
-## Codespaces host
+The firmware is built for your Codespace address. There is no generic firmware
+download in this installation path.
 
-The devcontainer installs XFCE, Xvfb, PulseAudio, and the server. It applies the CS OS desktop profile during the first user session.
+## Before you start
 
-### GitHub secrets and token
+You need a Cardputer ADV, the supported 2.8-inch ILI9341 TFT with XPT2046 touch,
+a USB data cable, Wi-Fi and a GitHub account with Codespaces available. Check
+the [hardware](HARDWARE.md) and [V2 wiring](CABLAGGIO-V2.md) before connecting
+power. The external display's microSD connections are not used.
 
-1. In your GitHub account settings, open **Settings → Codespaces → New secret**. For each secret, select the repository from which you will create the Codespace under **Repository access**. [GitHub guide to Codespaces secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces)
-2. Create `CSOS_BRIDGE_USER`, `CSOS_BRIDGE_PASSWORD`, and `CSOS_CXL_PIN` with your own values. Use the same values in the Cardputer's local configuration. For `CSOS_GH_TOKEN`, you can use a classic personal access token with the `codespace` scope, issued by the account that manages the Codespace. Also set `CSOS_GH_TOKEN_EXPIRES` to `YYYY-MM-DD`, or set `CSOS_GH_TOKEN_NO_EXPIRY=1` for a token without an expiration date. [Codespaces API authentication](https://docs.github.com/en/rest/codespaces/codespaces)
-### Create and start the Codespace
+The commands below use Windows with Git, PowerShell 7 and Python 3.12. Run them
+in a PowerShell 7 terminal. Use a short local path such as `C:\csos`; Python,
+ESP-IDF and its tools also need paths without spaces or parentheses. See
+[Espressif's Windows prerequisites](https://docs.espressif.com/projects/esp-idf/en/v5.4.4/esp32s3/get-started/windows-setup.html).
 
-1. Open the repository on GitHub and select **Code → Codespaces**, then create a Codespace for the branch you want to install. Wait for the devcontainer setup to finish. If you added secrets after creating the Codespace, stop and restart it. [GitHub guide to creating a Codespace](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)
-2. In the Codespace terminal, run `printenv CODESPACE_NAME` and note the result for the Cardputer configuration.
-3. Direct connections from the Cardputer use public forwarding on port 8089. Enable it with the command below if you want to connect over the internet. The bridge still requires your credentials and the CXL PIN. If you set `CSOS_EXPOSE_PUBLIC=1` as a Codespaces secret before the first setup, the bootstrap can enable forwarding for you.
+Codespaces consumes your account's allowance or incurs charges under your plan.
+Stop the Codespace after use; disconnecting the Cardputer does not stop it.
+
+## 1. Prepare your Codespaces secrets
+
+In GitHub, open **Settings > Codespaces > New secret**. Add the values below
+and give each secret access to the repository where you will create the
+Codespace. Use your own values, not the placeholders in the example file.
+[GitHub's secret setup guide](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces)
+
+| Secret | What to enter |
+| --- | --- |
+| `CSOS_BRIDGE_USER` | A username for the CS OS bridge. |
+| `CSOS_BRIDGE_PASSWORD` | A password for that username. |
+| `CSOS_CXL_PIN` | The desktop PIN; the name is retained for configuration compatibility. |
+| `CSOS_GH_TOKEN` | Your GitHub access token for this Codespace. |
+| `CSOS_GH_TOKEN_EXPIRES` | The token's expiration date, in `YYYY-MM-DD` form. |
+| `CSOS_EXPOSE_PUBLIC` | `1`, to enable the managed desktop connection. Despite this legacy name, the current server keeps port 8089 private. |
+
+For a token with no expiry, set `CSOS_GH_TOKEN_NO_EXPIRY=1` instead of
+`CSOS_GH_TOKEN_EXPIRES`. Set only one expiry option.
+
+This guide uses a classic personal access token with the `codespace` scope,
+owned by the account managing the Codespace. Fine-grained tokens have separate
+permissions for reading Codespace state and controlling its lifecycle; their
+configuration is outside this walkthrough. [Codespaces API authentication](https://docs.github.com/en/rest/codespaces/codespaces)
+
+The firmware also presents its configured token to the private forwarded port.
+GitHub documents private-port authentication using a session `GITHUB_TOKEN`,
+which changes after stop/start. Do not copy a temporary session token into
+the firmware and assume it survives restarts.
+[GitHub's port authentication guide](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)
+
+## 2. Create the Linux desktop
+
+On the repository's GitHub page, select **Code > Codespaces > Create codespace**
+for the version you are installing. Wait for container creation and its setup
+commands to finish. The devcontainer installs the desktop applications and
+dependencies, creates the host configuration from your secrets, and starts the
+services. [GitHub's creation guide](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)
+
+The image also installs Audacity, Geany, Chrome, Pencil2D and JupyterLab, with
+Chrome selected as the initial browser. The [reference configuration](SYSTEM.md#desktop-supplied-by-the-repository)
+lists the desktop settings and application sources. Personal recordings, test
+videos, notebooks and browser profiles are not included.
+
+In the Codespace terminal, run:
 
 ```bash
-CSOS_EXPOSE_PUBLIC=1 python3 tools/provision-host.py
-bash .devcontainer/start.sh
-python3 .devcontainer/exposure.py status
+printenv CODESPACE_NAME
 ```
 
-Provisioning preserves existing runtime settings. If you already provisioned the host with forwarding disabled, run `python3 .devcontainer/exposure.py resume` to enable it. To close remote access and keep it disabled across restarts, use `python3 .devcontainer/exposure.py pause`.
+Keep the result for step 4. In the **Ports** tab, port **8089** should remain
+**Private**. The server checks its dependencies and a desktop frame before
+reporting the connection ready. A running Codespace alone does not mean its
+desktop is ready yet.
 
-### Desktop profile and reset
-
-During the first XFCE session, CS OS applies `desktop/profile.json` and records that the profile has been initialized for the user. Later restarts preserve user preferences. The initial panel provides the applications menu, launchers, task list, workspace switcher, show-desktop shortcut, home directory menu, system tray, audio, clock, and session actions.
-
-To restore CS OS-managed desktop settings, open a terminal **inside the XFCE desktop** and run the following from the repository root:
+If you added secrets after creation, stop and restart the Codespace so GitHub
+supplies them. For an installation that did not have its credentials at first
+setup, run these commands from the repository root in the Codespace terminal:
 
 ```bash
-bash desktop/apply-profile.sh --restore
+PYTHONPATH=host python3.12 -B -m csos_host.bootstrap create --source . --state /workspaces/.cardputer-codespace-os
+PYTHONPATH=host python3.12 -B -m csos_host.bootstrap start --source . --state /workspaces/.cardputer-codespace-os
 ```
 
-Restart the desktop session so GTK settings read at startup are reapplied. To record package versions when reporting an issue:
+Provisioning preserves existing configuration. Changing a GitHub secret does
+not overwrite a value already saved in the host's configuration.
 
-```bash
-dpkg-query -W xfce4-session xfce4-panel xfwm4 greybird-gtk-theme xvfb pulseaudio libpulse0 supervisor
-```
+## 3. Prepare the firmware tools on your PC
 
-### Optional desktop applications
-
-To install the desktop apps used during development, run this from the repository root in a Codespace terminal:
-
-```bash
-bash desktop/install-daily-apps.sh
-```
-
-The script installs LibreOffice Writer, Calc, and Impress with Italian-language support, Atril, Ristretto, Drawing, Parole, archive tools, a calculator, and a screenshot utility. APT shows the required disk space before confirmation. The optional installer leaves file associations under user control.
-
-### Updating the server after source changes
-
-At startup, CS OS compares the eight runtime server files with the checkout and reports differences even if Supervisor is already running. To apply an update, run the following from a host terminal:
-
-```bash
-supervisorctl -c .devcontainer/supervisord.conf shutdown
-bash .devcontainer/sync-server.sh --update
-bash .devcontainer/start.sh
-```
-
-If Supervisor is already stopped, begin with the second command. Restarting the services interrupts the active desktop session. Runtime secrets and settings remain in their existing location.
-
-## Cardputer ADV client
-
-On your computer, clone or download the repository. Install Arduino CLI, PowerShell 7, and Python. From the root of your local copy, run these commands in PowerShell:
+Clone the project with its pinned M5Stack components:
 
 ```powershell
-pwsh tools/setup-arduino.ps1
+git clone --recurse-submodules https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os.git C:\csos
+Set-Location C:\csos
+$Python312 = py -3.12 -c "import sys; print(sys.executable)"
+& .\tools\setup_idf.ps1 -Python $Python312
+$IdfPython = (Resolve-Path .\.tools\idf544-tools\python_env\idf5.4_py3.12_env\Scripts\python.exe).Path
+```
+
+The setup script installs the project's pinned ESP-IDF 5.4.4 and ESP32-S3 tools
+under `.tools`, and checks the dependency commits. It does not flash the device.
+Keep this terminal open for the remaining commands.
+
+If PowerShell blocks a local script, allow it for this terminal only, then
+repeat the blocked command:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+## 4. Add your access settings and build
+
+Create your local configuration once:
+
+```powershell
 New-Item -ItemType Directory -Force .local | Out-Null
 Copy-Item config/device.example.json .local/device.json
 ```
 
-Copy the example only when creating a new configuration. Open `.local/device.json` in a text editor and fill in the following fields.
+Open `.local/device.json` in a text editor. Replace all six example values:
 
-| Fields | Values |
+| Field | What to enter |
 | --- | --- |
-| `wifi_ssid`, `wifi_password` | The Wi-Fi network the Cardputer will use. |
-| `codespace_name`, `wss_host` | Use the name printed by `printenv CODESPACE_NAME`. Set the host to `<codespace-name>-8089.app.github.dev`, without a protocol prefix or URL path. |
-| `bridge_user`, `bridge_password`, `cxl_pin` | Match the host's `CSOS_BRIDGE_USER`, `CSOS_BRIDGE_PASSWORD`, and `CSOS_CXL_PIN`. |
-| `github_token` | Use a token with access to manage your Codespace. You can use the token configured for the host. |
+| `codespace_name` | The result of `printenv CODESPACE_NAME`. |
+| `wss_host` | That name followed by `-8089.app.github.dev`, with no `https://`, slash or port suffix. |
+| `github_token` | Your token for the Codespace. |
+| `bridge_user`, `bridge_password`, `cxl_pin` | The same values as the three corresponding Codespaces secrets. |
+
+You will select Wi-Fi on the Cardputer. It is not part of this configuration.
+
+Generate the private preset and build:
 
 ```powershell
-python tools/configure.py --config .local/device.json
-pwsh tools/build.ps1 -ConfigFile .tools/arduino/arduino-cli.yaml
+& $IdfPython -B tools/configure.py --config .local/device.json
+& .\tools\build.ps1 -Python $IdfPython -BuildPath .local/user-firmware -ExtraSdkconfigDefaults @('firmware/sdkconfig.daily-use', '.local/private-access/sdkconfig.defaults')
 ```
 
-Keep `.local/device.json`, the generated private headers, and your firmware binaries private. The firmware can embed your credentials. For a compile check with placeholders, use `-ExamplesOnly`.
+Configuration reports success without printing credential values. A successful
+build creates `.local/user-firmware/cardputer_codespace_os.bin`, the bootloader,
+partition table and flash instructions. No device connection is needed to build.
 
-The configuration uses 8 MiB flash, custom partitions, disabled PSRAM, and ESP32 core 3.2.1. For a blank device, use the bootloader, partition table, and application generated together. Before updating only the application, make sure the existing bootloader and partition layout are compatible. Keep a backup before replacing firmware.
+Keep your configuration, generated `access_preset_private.h`, build directory
+and binaries private. Your built firmware contains your credentials. The
+repository ignores these generated files; do not attach them to a public issue.
+Values entered on the device are displayed in clear text, including passwords.
 
-## Flashing the Cardputer
+The preset initializes a missing access archive. Reflashing does not replace
+access settings that are already saved on the Cardputer. If it already has an
+access configuration, check it through the device's access settings.
 
-1. Make a backup if the device contains settings or firmware you need to preserve. **Treat personal flash backups as sensitive: they can contain Wi-Fi, bridge, CXL, and GitHub credentials. Do not publish them.**
-2. With the device switched OFF, hold G0, connect the Cardputer to your computer using a USB-C data cable, and release G0. Identify the new COM port. [M5Stack instructions](https://docs.m5stack.com/en/arduino/m5cardputer/program)
-3. For initial installation, write the combined image produced by your configured build. Install esptool and replace `COM_PORT` with the detected port.
+## 5. Back up and install
+
+With the Cardputer switched **OFF**, hold **G0**, connect the USB data cable,
+then release **G0**. Identify the port that appeared in Windows Device Manager.
+The bootloader port may differ from the normal firmware's USB console port.
+[M5Stack's Cardputer ADV download-mode instructions](https://docs.m5stack.com/en/core/Cardputer-Adv#learn)
+
+Replace `COM_PORT` below with the detected port, for example `COM7`. First save
+the full 8 MiB flash contents:
 
 ```powershell
-python -m pip install esptool
-python -m esptool --chip esp32s3 --port COM_PORT write-flash 0x0 csos-client/build/csos-client.ino.merged.bin
+& $IdfPython -m esptool --chip esp32s3 --port COM_PORT read_flash 0 0x800000 .local/cardputer-before.bin
 ```
 
-The combined image includes the bootloader and other selected flash regions, which may overlap with previously stored settings. **Writing an image is not a guarantee of a full-chip erase.** To update only the application, when the installed bootloader and partitions are compatible, use:
+Wait for a successful read. The backup must be 8,388,608 bytes. Keep it private:
+it may contain Wi-Fi, access and calibration data.
+
+Install the bootloader, partition table and application from the same build:
 
 ```powershell
-python -m esptool --chip esp32s3 --port COM_PORT write-flash 0x10000 csos-client/build/csos-client.ino.bin
+& $IdfPython .tools/idf544/tools/idf.py -C firmware -B .local/user-firmware -p COM_PORT flash
 ```
 
-After flashing, restart the device normally with G0 released. Follow the [first-session guide](CONTROLLI.md#open-your-first-session) to connect and open XFCE.
+Wait for the flash operation and verification to complete. Restart normally with
+G0 released. Do not mix these files with Arduino images or write an application
+alone over an unknown partition layout. Flashing the selected regions does not
+guarantee a full-chip erase or a migration of older settings.
 
-## USB and diagnostics
+## 6. Open your first session
 
-The normal build disables USB CDC at boot, CS OS serial logs, the FPS probe, and CXL traces. Lightweight diagnostics remain available on the device's screen. To read logs, rebuild using `-UsbConsole` and open a serial monitor at 115200 baud. The options `-DiagnosticTelemetry`, `-FpsProbe`, `-CalibrationLab`, and `-TouchStudy` enable the console for their respective tests.
+On Home, open **Manage > Network and access > Wi-Fi networks**. Scan, select
+your network and enter its password. The device saves the profile after a
+successful connection. Access settings should already contain the preset from
+step 4 on a fresh installation.
 
-For firmware updates or recovery, use the Cardputer's download mode. The ROM bootloader's USB port may have a different identifier from the application console.
+Starting the Codespace and connecting to Linux are separate actions. Follow
+[Open your first session](CONTROLLI.md#open-your-first-session) to check status,
+start the Codespace if necessary and connect when its desktop is ready. The
+first Connect without valid calibration offers the touch calibration procedure.
+You can continue with the keyboard and touch disabled. Saving calibration returns
+to Home; press Connect again.
 
-## Verifying a fresh installation
-
-1. Check that provisioning starts the services and that the desktop shows the expected XFCE theme and panel.
-2. Connect the Cardputer running the normal build. Check the first frame, keyboard, and touch input.
-3. Move a window and check whether sharpness returns afterward. Test audio, disconnect the client, and confirm that it reconnects.
-4. Record the client and server versions and test conditions. Refer to the [system reference](SYSTEM.md).
+Check keyboard and pointer input before opening applications. Use the
+[controls guide](CONTROLLI.md) for Opt, audio, microphone, touch and local settings.
+When finished, disconnect from the desktop and stop the Codespace. Verify that
+GitHub shows it stopped so it does not keep consuming allowance.

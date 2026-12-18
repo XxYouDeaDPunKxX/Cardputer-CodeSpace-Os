@@ -1,67 +1,165 @@
 # Using CS OS
 
-After [installing the host and firmware](SETUP.md), use the Cardputer keyboard and the TFT touchscreen to work in XFCE. The external screen shows the connection menu before you open Linux. During a session, Linux stays on the TFT and the Cardputer's built-in screen shows the controls. The labels below match the Italian firmware menus.
+Before your first connection, complete [Setup](SETUP.md) and check the
+[V2 wiring](CABLAGGIO-V2.md).
 
 ## Open your first session
 
-1. Switch on the Cardputer. It tries a known Wi-Fi network automatically. If you need another one, select **Scegli rete** (Choose network), choose the network, and enter its password. Use the triangle keys or **Tab** to select a button on the connection screen, then **Enter** to activate it.
-2. Wait for the connection checks. If GitHub confirms that the Codespace is stopped, choose **Avvia Codespace** (Start Codespace). Press **R** on the connection screen to check again.
-3. Choose **Apri desktop** (Open desktop) when it is available. Wait for the first frame on the TFT. Tap **Opt** to switch between **Scrivi** (Type) and **Controlla** (Control).
+1. On Home, open **Manage**, then **Network and access** and **Wi-Fi networks**.
+   Select your network from the scan results and enter its password. Use **R** to scan again.
+2. Check the Wi-Fi, Codespace and desktop states on Home. These are separate states.
+3. If the Codespace is stopped, choose **Start Codespace**. Use **Check status**
+   or **Check desktop** to check readiness. A running Codespace may still be preparing its desktop.
+4. Choose **Connect** when the desktop is ready. Connecting is an explicit action.
+5. Follow the touch-calibration prompt if there is no valid saved calibration.
 
-## Find your way around XFCE
+Before Linux opens, the external TFT shows Home and local setup. While Linux is
+open, the TFT shows the remote desktop and the Cardputer's small screen shows
+local status and controls. Local settings stay on the small screen during a session.
 
-Open the applications menu on the panel, then tap an app to launch it. The default CS OS profile also provides launchers for **Terminale** (Terminal), **File** (File Manager), **Browser**, and **Cerca applicazioni** (Application Finder). Use the task list to switch windows or the workspace switcher to change workspaces.
+## Calibrate the stylus
 
-To run a Linux command, open the terminal from the XFCE panel, tap **Opt** until the small display shows **Scrivi**, then type your command and press **Enter**. For example, `pwd` shows the current directory on the Codespace. The [optional desktop applications](SETUP.md#optional-desktop-applications) add document, image, PDF, media, and archive tools.
+Calibrate before using touch in Linux. Use light, separate stylus touches on the
+targets; release between touches.
 
-## Keyboard and touch reference
+1. Complete the nine calibration targets.
+2. Complete the eight verification targets.
+3. Read the result. Press **Enter** to save, **R** to repeat, or **Opt** to discard.
+4. After a successful save, you return to Home. Choose **Connect** again.
 
-| Mode | Action | Command |
-| --- | --- | --- |
-| Either | Switch between typing and pointer controls | Tap **Opt**. |
-| Either | Open local settings | Hold **Opt** for one second. Up/down selects, **Enter** opens, **Esc** goes back, and **Opt** closes the menu. |
-| Either | Click with the stylus | Tap to left-click. Hold still for at least 0.6 seconds to right-click. Touch acts where you tap on the displayed frame. |
-| **Scrivi** | Type or send keys to Linux | Type with **Fn** off. Tap **Fn** to toggle the orange functions. |
-| **Scrivi** | Shift and blue symbols | Hold **Aa** for Shift, or tap it on its own for less than 350 ms to latch or unlatch Shift. |
-| **Scrivi** | Navigation and function keys | With **Fn** on, the triangles are arrows, **[** and **]** are Page Up/Down, and **H**, **E**, **I** are Home, End, Insert. **1–9**, **0**, **-**, **=** send F1–F12. **P**, **M**, **Del**, **Esc** send Print Screen, Menu, Delete, Escape. With **Fn** off, the **Esc** key types a backtick. |
-| **Scrivi** | Send Super | With **Fn** on, tap **Tab** to arm Super for the next input or hold **Tab** to keep Super pressed. Tap **Tab** again to cancel an armed modifier. |
-| **Controlla** | Move the pointer | Use the triangle keys. **Aa** changes pointer precision. |
-| **Controlla** | Click or hold a mouse button | Tap **Enter** for a left click on release or hold it for at least 0.6 seconds for a right click on release. Hold the apostrophe for middle button or backslash for right button. |
-| **Controlla** | Drag | Press **Space** to start, move with the triangle keys, and press **Space** again to release. **Esc** also releases. |
-| **Controlla** | Pan, zoom, scroll, or fit the whole desktop | **E/A/S/D** pan the view. **-** and **=** change zoom. **[** and **]** scroll. **Tab** switches between full-desktop and native views. |
-| **Controlla** | Move a window from the keyboard | Focus the window, then press **F** to start XFCE's window move. Move with the orange triangles, press **Enter** to confirm, or **Esc** to cancel. |
+If you continue without calibration, Linux opens with keyboard control and touch
+disabled. The initial prompt appears once per device boot while a valid map is
+missing. Discarding an attempt returns to that prompt. You can also open
+**Screens and controls → Calibrate touch** before Linux; that menu command starts
+the targets directly. Calibration is unavailable while Linux owns the TFT.
 
-Tap **Ctrl** or **Alt** to arm it for the next key, click, drag, or stylus tap. Tap again to cancel or hold the modifier to keep it pressed. Panning and zooming leave armed modifiers available. Holding **Aa** or using it with another key preserves the previous Shift latch when you release it. To send **Super** from settings, use the **Codespace** menu.
+## Type or control the pointer
 
-In a zoomed view, a yellow dot at the edge marks the pointer outside the visible area. Use the triangle keys to bring the pointer back, or pan with **E/A/S/D**. During a drag, use the triangles to move the pointer and drag past the edge of the view. During a drag, **E/A/S/D** leave the view in place. Remote touch is suspended in local menus, during a keyboard drag or window move, and while the TFT is off.
+Tap **Opt** to switch between **Type** and **Control**. The small screen shows the
+current mode. Hold **Opt** for one second to open local settings.
 
-## Change display settings
+Changing modes releases held input and drag. Zoom and viewport position remain.
+Keys used in a local menu operate the Cardputer rather than typing into Linux.
 
-Hold **Opt** and choose **Regola schermi** (Display settings). **Luce interna** adjusts the Cardputer screen and **Luce esterna** adjusts the TFT. Left/right changes brightness in 10% steps between 10% and 100%. The menu shows whether the setting was saved.
+### Type
 
-During a session, **TFT: spegni** blanks the TFT while keeping Linux connected. Use the small screen to return to **Regola schermi → TFT: accendi**. The same menu includes the FPS limit, image quality, cursor, next monitor, and **Aggiorna immagine** (Refresh image). In the FPS setting, **SRV** follows the server limit and **MAX** removes the Cardputer's own cap.
+Type sends the physical keyboard to Linux.
 
-## Use audio and the microphone
-
-During a session, hold **Opt** and choose **Codespace → Audio e microfono**. Select playback or microphone with up/down, toggle it with **Enter**, and use the printed comma and slash keys to adjust volume or boost. The microphone starts off for each new session. **ON attesa** means the microphone is waiting and **ON Linux** means it is active on the host.
-
-MIC and OUT boost range from 0 to 20 dB. MIC 0 dB is unity gain. Actual OUT boost may be lower when the signal has limited headroom. Audio can drop out during desktop use.
-
-**Salva prova PC** (Save PC test) appears only on builds with the USB console enabled and requires an active serial monitor. It records microphone and speaker-reference data after you select it. Select it again or turn off the microphone to stop the capture.
-
-## Disconnect, stop, or reconnect
-
-- To leave Linux running, hold **Opt** and choose **Codespace → Disconnetti** (Disconnect).
-- To stop the host, save your work in XFCE, then choose **Codespace → Arresta Codespace** (Stop Codespace) and confirm. Running apps and processes close. Switching off the Cardputer does not stop the Codespace immediately.
-- If the desktop connection drops, return to the connection screen and open **Apri desktop** once it is ready. Press **R** to check status, or use **Verifica collegamenti** (Check connections) in settings. A status check does not start or stop the Codespace. If a Wi-Fi switch fails, cancel it to recover the previous network and wait for recovery to finish.
-
-## Find help on the Cardputer
-
-Hold **Opt** and choose **Guida e diagnostica → Guida ai comandi**. Use up/down to choose a topic, **Enter** or right for the next page, left for the previous page, and **Esc** to go back. The same menu contains **Informazioni** (Information) and **Log eventi** (Event log), which help distinguish Wi-Fi, GitHub, and desktop connection problems.
-
-| If you get stuck | Where to look |
+| Key or action | Result |
 | --- | --- |
-| The Cardputer cannot join Wi-Fi | Open **Scegli rete** or **Reti e accesso → Reti Wi-Fi**. Press **R** in the network list to scan again. |
-| Wi-Fi works but the desktop is unavailable | Check the Codespace name and GitHub token in **Reti e accesso → GitHub / Codespace**. Check the bridge user, password, and PIN in **Accesso desktop**. On the host, verify that port 8089 forwarding is enabled in the [Codespaces setup](SETUP.md#codespaces-host). A WSS 404 alone does not tell you whether the Codespace is stopped. |
-| The desktop is connected but keys move the pointer instead of typing | Tap **Opt** until **Scrivi** appears. Turn **Fn** off for ordinary typing. |
-| The built-in screen works but the TFT is dark | Check **Regola schermi → TFT: accendi**. If the TFT has never shown the connection screen, check the [V2 wiring diagram](CABLAGGIO-V2.md). |
+| Tap Fn | Toggle the Fn layer. |
+| Tap Aa on its own | Toggle Shift lock and the blue printed symbols. |
+| Hold Aa | Hold Shift for the current input. |
+| Tap Ctrl or Alt | Prepare the modifier for the next key or pointer action; tap again to cancel. |
+| Hold Ctrl or Alt | Keep the modifier pressed. |
+| Fn + 1..9, 0, minus, equals | Send F1..F12. |
+| Fn + direction keys | Send arrow keys. |
+| Fn + brackets | Send Page Up / Page Down. |
+| Fn + H, E, I | Send Home, End, Insert. |
+| Fn + P, M, Del, Esc | Send Print Screen, Menu, Delete, Escape. |
+| Fn + Tab | Prepare Super; tap again to cancel, or hold to keep Super pressed. |
+
+With Fn off, the Esc key types a grave accent. After Fn + Tab, Fn remains on;
+turn it off to type normally. A prepared Super modifier remains available.
+The focused Linux application decides what a shortcut does.
+
+### Control
+
+| Key | Result |
+| --- | --- |
+| Direction keys | Move the pointer. |
+| Aa | Toggle precision. |
+| Enter, then release | Left-click. |
+| Hold Enter at least 0.6s, then release | Right-click. |
+| Space | Start or release a left-button drag. |
+| Esc | Release a drag. |
+| Quote | Middle button. |
+| Backslash | Held right button. |
+| Brackets | Mouse wheel. |
+| E / A / S / D | Move the viewport without moving the pointer. |
+| Minus / equals | Adjust zoom. |
+| Tab | Switch whole-desktop/native view. |
+| F | Enter window movement; directions move the window, Enter accepts, Esc cancels. |
+
+**F is a Control-mode key**, not another menu function. While dragging, directions
+move the drag and E/A/S/D does not pan. Stylus input and Enter clicks are suspended.
+The view stays where you pan it until the pointer returns to it and edge tracking can resume.
+
+## Touch
+
+A tap left-clicks at the touched point. Hold the stylus still for at least 0.6s
+for a right-click at the initial point. Touch is absolute, not a trackpad.
+Use a stylus near display edges.
+
+For dragging, switch to Control and use Space. Prepared Ctrl, Alt and Super
+modifiers also apply to pointer actions. Remote touch is suspended in local
+menus, during drag/window movement and while the TFT light is off.
+
+## Open local settings
+
+From Home, open **Manage**. During Linux, hold **Opt** for one second to open the
+quick controls. Use Up/Down to choose, Enter to open, Esc to return and Opt to close.
+
+The in-session quick controls provide **Microphone**, **Playback**, **Audio levels**,
+**Tools** and **Disconnect**. Under Tools:
+
+| Section | Contents |
+| --- | --- |
+| Network and access | Wi-Fi, GitHub access, bridge service credentials, desktop PIN and connection checks. |
+| Screens and controls | Brightness, TFT light, image quality, FPS limit, cursor, monitor, refresh, calibration and device information. |
+| Audio | Playback, microphone, volume, microphone gain and output gain. |
+| Codespace | Status, start/stop, disconnect and Super-key actions. |
+| Help and status | On-device guide, diagnostics, events and device/session measures. |
+
+Editors show the values you type, including passwords and access codes. Enter
+accepts and Opt cancels an edit. Read the save result before leaving.
+
+Known Wi-Fi profiles can reconnect automatically; a new profile is stored only
+after a successful connection test. The list also supports a manual network name
+and forgetting a saved network. A network change selected during Linux is queued
+until you leave the current session.
+
+## Image, lights and audio
+
+Use **Video quality** and **FPS limit** under Screens and controls to adjust the
+picture. Maximum FPS removes the chosen device limit; it does not promise a
+particular frame rate. **Refresh image** requests a new image.
+
+Brightness is adjustable from 10% to 100%. **TFT light on/off** darkens the TFT
+without disconnecting. Restore it from the same control or by changing TFT brightness.
+
+Playback and microphone are separate controls. Start with **Volume** for listening;
+**Output gain** adds amplification. **Microphone gain** adjusts captured audio.
+The audio-level controls are available directly from the quick menu.
+
+The 3.5 mm jack provides headphone output. Inserting headphones mutes the speaker;
+recording still uses the onboard microphone. The headset's own microphone is not
+an input through this jack.
+
+Volume, microphone gain, output gain, brightness, video quality and FPS preferences
+are saved. Check any save-error message. Microphone activation is explicit for
+each session. BLE test controls, when included in a diagnostic build, do not
+provide a working paired keyboard/mouse adapter.
+
+## Disconnect or stop the Codespace
+
+**Disconnect** returns to the local screen and leaves the Linux computer running.
+To stop the remote computer, use **Codespace → Stop Codespace** and confirm.
+Switching off the Cardputer does not immediately stop the Codespace.
+
+A normal stop/start retains stored files, preferences and installed applications,
+but it does not keep processes and open windows running. A container rebuild
+restores the project's managed Linux baseline and persistent desktop data;
+applications added outside that baseline need separate update/rebuild checks.
+Read the [update notes](VERSIONI.md) before rebuilding or changing versions.
+
+## Help and recovery
+
+Open **Tools → Help and status → Guide** during Linux. The guide moves to the
+small screen so Linux remains visible. Up/Down changes topic; Enter/Right advances
+within a topic; Left goes back. Esc returns and Opt closes local settings.
+
+If a connection is lost, return to Home, check readiness and connect again.
+For an uncertain Start/Stop result, use Check status rather than repeating the
+lifecycle request. The [troubleshooting guide](TROUBLESHOOTING.md) separates
+network, GitHub, bridge and desktop problems.

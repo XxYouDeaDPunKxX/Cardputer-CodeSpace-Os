@@ -1,5 +1,5 @@
 [Desktop Entry]
 Type=Application
-Name=File
+Name=Files
 Exec=exo-open --launch FileManager %u
 Icon=system-file-manager

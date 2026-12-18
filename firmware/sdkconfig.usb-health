@@ -1,0 +1,2 @@
+# Apply after product defaults in a separate developer build directory.
+CONFIG_CSOS_USB_HEALTH=y

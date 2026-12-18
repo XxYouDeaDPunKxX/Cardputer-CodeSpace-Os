@@ -1,0 +1,26 @@
+{
+  "JPEGDEC": {
+    "url": "https://downloads.arduino.cc/libraries/github.com/bitbank2/JPEGDEC-1.8.5.zip",
+    "archive_sha256": "199c6deaeab2dc6bcb22dac15fe7047af9622a890a4bd4966039a32bd8ac7923",
+    "vendor_files": {
+      "jpeg.inl": "cca8f55bd3ab80d52e7e52790a334134eda903ecbcfe933b2a3dc87f670f588a",
+      "JPEGDEC.cpp": "3973a742b2d346b5f63ecd0cf063130c86f109ed16337ed4df621ca613aaf7a8",
+      "JPEGDEC.h": "8275205e4c5dfc63549ea86a7fed0011baebd2007de920ae29b646909105389f",
+      "library.properties": "bcd8d118533b61f0001a751102f3a02afc4e304ed4f71fefb88ffeb6ac72a643",
+      "LICENSE": "16b742c2110129c89df82164a28dbecb7ca1fe100c75c30e5c506f050c0c6de5",
+      "s3_simd_420.S": "a58e31320ec9e605199140f11168296f7d6e9644e95dcce569d7e13741de08f4",
+      "s3_simd_444.S": "9be729add38c8dc6f9cd3777c2a5588ac17444fa4101333065f5152ea8e91ef5",
+      "s3_simd_dequant.S": "e653911302ef130e2a8dd586d28c691bd16084135048d6ee8f4e768ca6d39714"
+    },
+    "installed_source_matches_published_release": true
+  },
+  "DSP_header": {
+    "upstream": "https://github.com/espressif/esp-dsp/blob/v1.4.0/modules/fft/include/dsps_fft2r_platform.h",
+    "upstream_sha256": "807895b936988e9b062ee5c4a34b8530b7b672f5ec8f3b4b1093fa9486ff1d11",
+    "frozen_sha256": "0057af8d89094cc4418f9e44625044bb57dfec574660dd282017e61cc53e30f8",
+    "differences": "Whitespace in an endif comment and EOF newline only; preserve installed header bytes",
+    "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "license": "Apache-2.0",
+    "no_DSP_implementation_linked": true
+  }
+}

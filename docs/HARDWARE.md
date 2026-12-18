@@ -32,4 +32,5 @@ Power off the device and unplug USB before wiring.
 
 [Wiring details, SVG diagram, and test limitations](CABLAGGIO-V2.md).
 
-The built-in touch calibration was measured for this particular display unit. Another module may need its own calibration.
+Run the [stylus calibration](CONTROLLI.md#calibrate-the-stylus) for your display.
+The repository does not supply the development device's saved calibration.

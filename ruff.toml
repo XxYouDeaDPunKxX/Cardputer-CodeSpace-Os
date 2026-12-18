@@ -1,0 +1,11 @@
+# Development tool only; install tools/requirements-quality.txt.
+required-version = "==0.17.6"
+target-version = "py312"
+line-length = 100
+indent-width = 4
+extend-exclude = [".tools", ".local", ".superpowers", "firmware"]
+
+[format]
+quote-style = "preserve"
+indent-style = "space"
+line-ending = "lf"

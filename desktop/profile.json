@@ -85,7 +85,7 @@
       "settings": {
         "appearance": 1,
         "button-title": 3,
-        "custom-title": "Sessione"
+        "custom-title": "Session"
       }
     }
   ],
@@ -94,5 +94,6 @@
     "files",
     "browser",
     "appfinder"
-  ]
+  ],
+  "version": 1
 }

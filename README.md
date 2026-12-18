@@ -1,60 +1,64 @@
 # Cardputer Code Space OS
 
-CS OS uses a Cardputer ADV with an external touch TFT to control an XFCE Linux desktop hosted in GitHub Codespaces. The Cardputer's built-in display shows client controls, while the external TFT displays the remote desktop. CS OS works on the development setup and is still in active development. Audio can drop out during a session, and the video can slow down when the desktop is busy.
+CS OS uses an M5Stack Cardputer ADV and an external touch display to control an
+XFCE Linux desktop running in GitHub Codespaces. Before connecting, the external
+display shows setup and connection controls. During a desktop session it shows
+Linux, while the Cardputer's built-in display shows local status and controls.
+
+The project is in active development. Desktop input, touch, playback, microphone
+recording and headphone output have been tested on the development hardware.
+Video and audio can degrade under load. Bluetooth integration is unfinished and
+is not yet a working Linux adapter. See [current limitations](docs/TROUBLESHOOTING.md).
+
+## Start here
+
+| What you want to do | Guide |
+| --- | --- |
+| Install CS OS for the first time | [Setup](docs/SETUP.md) |
+| Use the keyboard, touch and device controls | [User guide](docs/CONTROLLI.md) |
+| Check the parts and display wiring | [Hardware](docs/HARDWARE.md) and [V2 wiring](docs/CABLAGGIO-V2.md) |
+| Fix a connection, display or audio problem | [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Build, test or contribute changes | [Contributing](CONTRIBUTING.md) |
+| Find the detailed documentation | [Guide index](docs/README.md) |
 
 ## Install CS OS
 
-You need an M5Stack Cardputer ADV, a 2.8-inch TFT with XPT2046 touch, a USB data cable, and a GitHub account with access to Codespaces.
+You need a Cardputer ADV, the supported 2.8-inch ILI9341 TFT with XPT2046 touch,
+a USB data cable, Wi-Fi and a GitHub account with access to Codespaces.
+Codespaces usage consumes your account's allowance or incurs charges under your plan.
 
-1. Connect the display and touch controller using the [V2 wiring diagram](docs/CABLAGGIO-V2.md).
-2. [Create and configure the Codespace](docs/SETUP.md#codespaces-host). It runs XFCE and the server that the Cardputer connects to.
-3. On your computer, [build the firmware with your settings](docs/SETUP.md#cardputer-adv-client) and [flash the Cardputer](docs/SETUP.md#flashing-the-cardputer).
+1. Check the [V2 wiring](docs/CABLAGGIO-V2.md).
+2. Follow [Setup](docs/SETUP.md) to create the Linux host and prepare your own access settings.
+3. Build and flash the firmware for your Codespace, then follow the first-connection steps.
+
+The firmware and Linux server must come from the same supported version. If you
+already use the previous Arduino/CXL publication, read the [update notes](docs/VERSIONI.md)
+before replacing either side.
 
 ## Use the desktop
 
-Connect the Cardputer to Wi-Fi. When the connection screen is ready, select **Apri desktop** (Open desktop) and press **Enter**. Linux appears on the external TFT. The Cardputer's own display shows the active controls.
+Choose your Wi-Fi network on the Cardputer. The local connection screen shows
+which parts are ready; starting the Codespace and connecting to its desktop are
+separate actions. The [user guide](docs/CONTROLLI.md) covers calibration, keyboard
+and pointer controls, audio settings, microphone use and ending a session.
 
-| What you want to do | How |
-| --- | --- |
-| Type in Linux | Tap **Opt** until the small screen shows **Scrivi** (Type). |
-| Move the pointer or drag | Tap **Opt** for **Controlla** (Control). Use the triangle keys to move the pointer, **Enter** to click, and **Space** to start or release a drag. |
-| Use the touchscreen | Tap the TFT to left-click. Hold the stylus still for at least 0.6 seconds to right-click. |
-| Open settings or the on-device guide | Hold **Opt** for one second. For help, choose **Guida e diagnostica** → **Guida ai comandi**. |
-
-The [user guide](docs/CONTROLLI.md) covers the first session, the XFCE panel, keyboard shortcuts, zoom, audio, and how to disconnect or stop the Codespace. The [optional desktop applications](docs/SETUP.md#optional-desktop-applications) include LibreOffice and tools for PDFs, images, media, and archives.
-
-![XFCE menu and settings on the CS OS remote desktop](docs/images/desktop-xfce.png)
-
-*XFCE on the development Codespace at 640 × 480.*
-
-## On-device screens
-
-These previews use the firmware's C++ renderers with simulated session data.
-
-### Built-in HUD (240 × 135)
-
-| Scrivi (typing) | Controlla (desktop controls) |
-| --- | --- |
-| ![Scrivi tab showing typing shortcuts and modifiers](docs/images/hud-write.png) | ![Controlla tab showing pan, pointer, zoom and scroll controls](docs/images/hud-control.png) |
-
-| Tools menu | Move window |
-| --- | --- |
-| ![HUD tools menu during a session](docs/images/hud-tools.png) | ![HUD showing how to move, confirm or cancel window movement](docs/images/hud-move.png) |
-
-### External TFT (320 × 240)
-
-| Desktop connection | Local settings | Backlight |
-| --- | --- | --- |
-| ![TFT desktop connection screen](docs/images/tft-ready.png) | ![TFT settings menu before opening the desktop](docs/images/tft-tools.png) | ![TFT external backlight adjustment](docs/images/tft-light.png) |
+Disconnecting the desktop leaves the Codespace running. Stop it when you no
+longer need it to avoid consuming allowance while idle.
 
 ## Verification status
 
-CS OS was used on the development Codespace with the Cardputer ADV and V2 TFT. The firmware builds, and the desktop profile and server passed offline checks. The public bootstrap has yet to be tested end to end on a fresh Codespace.
+The current client/server pair has been used on the development Cardputer ADV
+and Codespace. Automated checks cover the core, native adapters, image codecs, protocol and
+host. The
+[reference configuration](docs/SYSTEM.md) lists the tested hardware, software
+versions and remaining checks.
 
 ## Contributing
 
-I build and maintain CS OS on my own. On my setup I can use the Cardputer keyboard and touchscreen to control XFCE, and the picture sharpens again after I move a window. Audio still drops out, and the video slows down when the desktop is busy. Those two paths need the most optimization.
+The [contribution guide](CONTRIBUTING.md) explains how to set up the development
+tools, run checks and report a reproducible problem. Start with the
+[architecture](docs/ARCHITETTURA.md) for the firmware/Linux responsibilities and
+use [Development](docs/DEVELOPMENT.md) for the deeper build, protocol and debug details.
 
-I'd welcome contributions that make audio more reliable, keep the desktop responsive under load, or make CS OS easier to set up on a fresh Codespace. The [contribution guide](CONTRIBUTING.md) has starting points for each area.
-
-See the [architecture](docs/ARCHITETTURA.md), [system reference](docs/SYSTEM.md), [version notes and historical packages](docs/VERSIONI.md), and [third-party components](THIRD_PARTY.md).
+See the [changelog](CHANGELOG.md), [version notes](docs/VERSIONI.md) and
+[third-party notices](THIRD_PARTY.md) for changes and component sources.

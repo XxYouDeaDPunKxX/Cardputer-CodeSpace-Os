@@ -27,3 +27,8 @@ csos-client/tests/*_generated.cpp
 csos-client/tests/hud_fixture_values.h
 # Superseded local HTML exploration; firmware renderers are the UI reference.
 outputs/
+
+# Native project dependencies and generated per-user settings.
+firmware/managed_components/
+config/*.json
+!config/*.example.json

@@ -1,0 +1,4 @@
+# SDK Component Manager resolves the already installed local managed components;
+# its probe lock contains machine-local paths. Product pins remain in firmware/.
+dependencies.lock
+managed_components/

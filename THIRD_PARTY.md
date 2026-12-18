@@ -1,30 +1,69 @@
-# Third-party components
+# Third-party notices
 
-- The CXL client and server are derived from `szuszjan/cardputer-xl-remote`, commit
-  `0484fabb4b45d9740bf81094b8ade9c64fcc39f6`. The server included here is
-  modified for CS OS. Its SHA-256 is
-  `a066f09e3539bf540ae2bd0a8a2e71cd949f809a58128c4eebbb6ba4b5b04b15`.
-  The upstream commit was recorded in the development laboratory as having no
-  license file at its root. This attribution records the code's provenance.
-- `vendor/WebSockets`: arduinoWebSockets 2.7.2, with its license included. Local
-  changes: maximum ESP32 payload of 4096 bytes; idle read timeout of 250 ms and
-  total deadline of 500 ms; connection/header timeout remains 5000 ms.
-- Font4 from M5GFX 0.2.23, `vendor/fonts/Font32rle.h`, with the M5GFX license included.
-- `Panel_ILI9341.hpp`: LovyanGFX; FreeBSD attributions retained in the file.
-- Espressif esp_lcd_touch 1.2.1 driver: original Apache-2.0 SPDX headers retained.
-  Atanisoft XPT2046 1.0.6 driver: original headers and attributions retained.
-- Other Arduino and Python libraries are installed from their respective distributions
-  at the specified versions; see the setup guide and `server/requirements.lock`.
-- `CaBundle.h` contains public CA certificates only, not private keys.
+## Source provenance
 
-No blanket license is added to the derived sources in this extraction.
+The host retains algorithms and behavior adapted from the previous CS OS server
+and from [szuszjan/cardputer-xl-remote at 0484fabb](https://github.com/szuszjan/cardputer-xl-remote/tree/0484fabb4b45d9740bf81094b8ade9c64fcc39f6).
+The [previous public snapshot's notices](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/0592cf7fe300d33fa01c341b09e780edc3ed70bb/THIRD_PARTY.md)
+record that source basis and its original server digest. That digest identifies
+the legacy server, not the current Python package. Those notices also record
+that no root license file was found at the cited upstream commit; attribution
+does not supply a license grant. No blanket license is added to derived sources.
 
-## Bundled XPT2046_Touchscreen 1.4
+The current native transport replaces the legacy bundled Arduino WebSockets
+client. The old library patches and source packages remain historical references,
+not dependencies of this firmware.
 
-Paul Stoffregen's MIT license is retained in the source headers under
-`vendor/XPT2046_Touchscreen`. Per-instance pressure threshold and SPI frequency
-extensions are described in `CSOS-NOTES.md`; upstream defaults of 400 and 2 MHz
-are preserved. https://github.com/PaulStoffregen/XPT2046_Touchscreen
+The desktop CSS imports the system-installed base theme. It does not bundle
+Greybird's theme assets. [Greybird source](https://github.com/shimmerproject/Greybird).
 
-The `desktop/CSOS-Greybird` CSS imports the system-installed Greybird theme; it
-contains no copied Greybird theme assets. Greybird: https://github.com/shimmerproject/Greybird .
+## Retained component notices
+
+
+The local keyboard's US keycap mapping in
+`firmware/components/csos_core/local_keys.cpp` is adapted from M5Stack's
+[M5Cardputer Keyboard.h](https://github.com/m5stack/M5Cardputer/blob/e0232804763d3e42d7e9be90e43cf6e1c9e7565b/src/utility/Keyboard/Keyboard.h).
+That source identifies SPDX-License-Identifier: MIT.
+
+Copyright (c) 2025 M5Stack Technology CO LTD
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+M5GFX, M5Unified and managed firmware components retain their original license
+files in their own source directories.
+
+
+JPEGDEC1.8.5 is vendored unchanged from its published archive in
+`firmware/components/JPEGDEC/vendor`, including its Apache-2.0 LICENSE.
+The ESP-DSP platform header and Apache-2.0 license are in the adjacent `dsp`
+directory; no DSP implementation is linked. The component's
+[provenance receipt](firmware/components/JPEGDEC/provenance.json) pins archive
+and individual file hashes and explains the header's whitespace-only difference
+from the official tag. Existing upstream copyright notices are retained.
+
+## Desktop application sources
+
+Audacity and Geany are installed through the distribution package manager.
+Google Chrome is downloaded from Google's Linux package service; it is not
+bundled in this repository. [Chrome Linux installation](https://support.google.com/chrome/answer/95346).
+Pencil2D uses its [official 0.7.2 release](https://github.com/pencil2d/pencil/releases/tag/v0.7.2).
+JupyterLab is installed from [PyPI version 4.6.4](https://pypi.org/project/jupyterlab/4.6.4/).
+The image installer records the fixed Chrome/Pencil2D download hashes and the
+JupyterLab version. Each application retains its upstream license and terms.
+Pencil2D is extracted during image build using the [documented AppImage extraction path](https://docs.appimage.org/user-guide/run-appimages.html), so desktop launch does not require FUSE access.

@@ -1,56 +1,63 @@
-param([string]$Cli='arduino-cli',[string]$ConfigFile='', [switch]$ExamplesOnly,[switch]$CalibrationLab,[switch]$TouchStudy,[switch]$DiagnosticTelemetry,[switch]$FpsProbe,[switch]$UsbConsole)
-$ErrorActionPreference='Stop'
-if($CalibrationLab -and $TouchStudy){throw 'Choose calibration or sensitivity study, not both.'}
-$repo=Split-Path $PSScriptRoot
-$client=Join-Path $repo 'csos-client'
-$sourceClient=$client
-$scratchRoot=$null
-try {
-if($ExamplesOnly) {
-    $scratchRoot=Join-Path ([IO.Path]::GetTempPath()) ('csos-examples-'+[guid]::NewGuid().ToString('N'))
-    $client=Join-Path $scratchRoot 'csos-client'
-    New-Item -ItemType Directory -Path $client -Force | Out-Null
-    # Copy the sketch, never the operator's credentials or old build products.
-    Get-ChildItem -LiteralPath $sourceClient -File | Where-Object Name -NotLike '*_private.h' |
-        Copy-Item -Destination $client
-    foreach($name in @('CloudConfig','ManagementConfig')) {
-        Copy-Item -LiteralPath (Join-Path $client ($name+'.example.h')) -Destination (Join-Path $client ($name+'_private.h'))
+param(
+    [string]$IdfPath = '',
+    [Parameter(Mandatory = $true)][string]$Python,
+    [string]$BuildPath = '',
+    [string]$ToolsPath = '',
+    [string[]]$ExtraSdkconfigDefaults = @(),
+    [switch]$BleTrial
+)
+$ErrorActionPreference = 'Stop'
+$repoRoot = Split-Path $PSScriptRoot
+if (!$IdfPath) { $IdfPath = Join-Path $repoRoot '.tools/idf544' }
+if (!$ToolsPath) { $ToolsPath = Join-Path $repoRoot '.tools/idf544-tools' }
+if (!$BuildPath) { $BuildPath = Join-Path $repoRoot '.local/firmware-build' }
+$IdfPath = (Resolve-Path -LiteralPath $IdfPath).Path
+$Python = (Resolve-Path -LiteralPath $Python).Path
+$BuildPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($BuildPath)
+$ToolsPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ToolsPath)
+$defaults = @()
+if ($ExtraSdkconfigDefaults.Count) {
+    $defaults += (Join-Path $repoRoot 'firmware/sdkconfig.defaults')
+    foreach ($candidate in $ExtraSdkconfigDefaults) {
+        $resolved = (Resolve-Path -LiteralPath $candidate).Path
+        if (!(Test-Path -LiteralPath $resolved -PathType Leaf)) { throw "Not a defaults file: $resolved" }
+        $defaults += $resolved
     }
 }
-foreach($name in @('CloudConfig','ManagementConfig')) {
-    $private=Join-Path $client ($name+'_private.h')
-    if(!(Test-Path -LiteralPath $private)) {
-        throw 'Run tools/configure.py with your local configuration first.'
+# ESP-IDF requires project and SDK paths without spaces. Keep tool/build paths
+# under the same constraint to avoid Windows compiler-name shortening.
+foreach ($path in (@($repoRoot, $IdfPath, $ToolsPath, $BuildPath) + $defaults)) {
+    if ($path -match '\s') {
+        throw "ESP-IDF build paths must not contain whitespace: $path"
     }
 }
-$arguments=@()
-if($ConfigFile){$arguments+=@('--config-file',$ConfigFile)}
-$buildName=if($TouchStudy){'build-touch-study'}elseif($CalibrationLab){'build-calibration-lab'}else{'build'}
-if($ExamplesOnly){$buildName+='-examples'}
-if($DiagnosticTelemetry){$buildName+='-diagnostic'}
-if($FpsProbe){$buildName+='-fps-probe'}
-$consoleEnabled=$UsbConsole -or $DiagnosticTelemetry -or $FpsProbe -or $CalibrationLab -or $TouchStudy
-$cdcOnBoot=if($consoleEnabled){'cdc'}else{'default'}
-if($UsbConsole){$buildName+='-usb-console'}
-$fqbn="esp32:esp32:m5stack_cardputer:FlashSize=8M,PartitionScheme=custom,PSRAM=disabled,CDCOnBoot=$cdcOnBoot,DebugLevel=none"
-$arguments+=@('compile','--fqbn',$fqbn,
- '--libraries',(Join-Path $repo 'vendor'),'--build-path',(Join-Path $sourceClient $buildName))
-$defines=@()
-if($consoleEnabled){$defines+='-DCSOS_USB_CONSOLE=1'}
-if($CalibrationLab){$defines+='-DCSOS_CALIBRATION_LAB=1'}
-if($TouchStudy){$defines+='-DCSOS_TOUCH_STUDY=1'}
-if($DiagnosticTelemetry){$defines+='-DCSOS_DIAGNOSTIC_TELEMETRY=1'}
-if($FpsProbe){$defines+='-DCSOS_FPS_PROBE=1'}
-if($defines.Count){$arguments+=@('--build-property',('compiler.cpp.extra_flags='+($defines -join ' ')))}
-$arguments+=$client
-& $Cli @arguments
-$buildExit=$LASTEXITCODE
-} finally {
-    if($scratchRoot -and (Test-Path -LiteralPath $scratchRoot)) {
-        $resolved=(Resolve-Path -LiteralPath $scratchRoot).Path
-        $allowed=Join-Path ([IO.Path]::GetTempPath()) 'csos-examples-'
-        if(!$resolved.StartsWith($allowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Unexpected examples cleanup target'}
-        Remove-Item -LiteralPath $resolved -Recurse -Force
+$env:IDF_PATH = $IdfPath
+$env:IDF_TOOLS_PATH = $ToolsPath
+# Let the selected SDK/tools resolve their own venv, not an earlier shell export.
+$env:IDF_PYTHON_ENV_PATH = $null
+
+# Parse the official export format; do not evaluate generated shell code.
+$exports = & $Python (Join-Path $IdfPath 'tools/idf_tools.py') export --format key-value
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+foreach ($entry in $exports) {
+    if ($entry -notmatch '^([A-Za-z_][A-Za-z0-9_]*)=(.*)$') {
+        throw "Unexpected ESP-IDF environment export: $entry"
     }
+    $variableName = $Matches[1]
+    $variableValue = $Matches[2]
+    if ($variableName -eq 'PATH') { $variableValue = $variableValue.Replace('%PATH%', $env:PATH) }
+    [Environment]::SetEnvironmentVariable($variableName, $variableValue, 'Process')
 }
-exit $buildExit
+
+$arguments = @(
+    (Join-Path $IdfPath 'tools/idf.py'),
+    '-C', (Join-Path $repoRoot 'firmware'),
+    '-B', $BuildPath,
+    '-D', 'IDF_TARGET=esp32s3',
+    '-D', ('SDKCONFIG=' + (Join-Path $BuildPath 'sdkconfig'))
+)
+if ($defaults.Count) { $arguments += @('-D', ('SDKCONFIG_DEFAULTS=' + ($defaults -join ';'))) }
+$arguments += @('-D', ('CSOS_BLE_TRIAL_BUILD=' + $(if($BleTrial){'ON'}else{'OFF'})))
+$arguments += 'build'
+& $Python @arguments
+exit $LASTEXITCODE

@@ -45,6 +45,23 @@ Linux-only tests are skipped on Windows. The Windows suite does not establish
 Linux process cleanup, native tmpfs behavior, fresh Codespace startup or radio
 performance. Record those checks separately when changing the relevant code.
 
+## SonarQube Cloud
+
+The public repository uses automatic analysis configured by
+[`.sonarcloud.properties`](../.sonarcloud.properties). It separates application
+source from tests and leaves pinned upstream libraries outside this project's
+source scope. GTK theme CSS uses GTK node selectors, so it is excluded from
+browser CSS analysis. See the [automatic analysis configuration reference](https://docs.sonarsource.com/sonarqube-cloud/advanced-setup/automatic-analysis).
+
+Review findings against the actual callers and data flow before changing code.
+Record a source-specific explanation in SonarCloud when a finding is a false
+positive. Keep quality gate thresholds and runtime safety checks intact.
+
+Build, setup and diagnostic CLIs run with the local operator's permissions.
+Their path and compiler options accept trusted operator input. They are not
+sandboxed agent tools; exposing them through a service or an agent requires
+an explicit policy for allowed paths and executables.
+
 ## Keep build configurations separate
 
 `tools/build.ps1` accepts `-BuildPath` and `-ExtraSdkconfigDefaults`. Use a new

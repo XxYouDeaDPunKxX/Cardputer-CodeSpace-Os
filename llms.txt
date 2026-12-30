@@ -1,0 +1,18 @@
+# Cardputer CodeSpace OS
+
+> Use a Cardputer ADV and a touch TFT to control an XFCE desktop running in GitHub Codespaces.
+
+CS OS pairs native ESP-IDF firmware with a Python host in GitHub Codespaces.
+Desktop input, playback, microphone and headphone output have been used on the
+development hardware. Streaming can degrade under load; Bluetooth is not included in this version.
+
+## Project
+
+- [Project overview](https://xxyoudeadpunkxx.github.io/Cardputer-CodeSpace-Os/)
+- [Source repository](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os)
+- [Setup and firmware build](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/SETUP.md)
+- [Cardputer controls](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/CONTROLLI.md)
+- [V2 wiring](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/CABLAGGIO-V2.md)
+- [Versions and updates](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/VERSIONI.md)
+- [Configuration and saved data](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/docs/CONFIGURATION.md)
+- [Contributing](https://github.com/XxYouDeaDPunKxX/Cardputer-CodeSpace-Os/blob/main/CONTRIBUTING.md)

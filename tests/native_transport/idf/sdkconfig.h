@@ -1,0 +1,3 @@
+#define CONFIG_ESP_WS_CLIENT_SEPARATE_TX_LOCK 1
+#define CONFIG_WS_BUFFER_SIZE 4096
+#define CONFIG_CSOS_WSS_HOST "example-8089.app.github.dev"

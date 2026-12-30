@@ -1,0 +1,8 @@
+.local/
+.tools/
+work/
+build/
+firmware/managed_components/
+__pycache__/
+*.pyc
+*_private.h

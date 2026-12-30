@@ -1,0 +1,3 @@
+# Apply after sdkconfig.defaults in an isolated developer build directory.
+CONFIG_APPTRACE_DEST_JTAG=y
+CONFIG_CSOS_UI_TRACE=y

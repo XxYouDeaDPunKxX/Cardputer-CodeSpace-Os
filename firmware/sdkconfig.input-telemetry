@@ -1,0 +1,3 @@
+# Apply after product defaults in an isolated developer build directory.
+CONFIG_APPTRACE_DEST_JTAG=y
+CONFIG_CSOS_INPUT_TELEMETRY=y

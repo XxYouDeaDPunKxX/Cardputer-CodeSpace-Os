@@ -1,0 +1,8 @@
+**
+!host/
+!host/linux-packages.json
+!host/csos_host/
+!host/csos_host/package_set.py
+!.devcontainer/
+!.devcontainer/Dockerfile
+!.devcontainer/install-desktop-extras.sh

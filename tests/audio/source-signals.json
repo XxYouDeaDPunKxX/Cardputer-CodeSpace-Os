@@ -1,0 +1,77 @@
+{
+  "source_commit": "0592cf7fe300d33fa01c341b09e780edc3ed70bb",
+  "source_sha256": {
+    "DuplexAudio.cpp": "c518fe769a5120800f47c2890a562af2ec2ab40b1301f2b1ba0bf18e551fc166",
+    "AudioLevels.h": "b1a1f1ab934ef625d8216ffc5d8741abbdbbe9e7c268ffc7d80120e9a995b5cd",
+    "AudioProfile.h": "d24f994286db07398b4430ddbf09beb5f0526580258ee14270ae52704c752263",
+    "server/csos_audio.py": "c54ebd21277378b3ba562de610ab939a51f647ef51a3dfb8cb52d039d857b221"
+  },
+  "native_decode_fnv1a64": "0x2ad70770fd287ad4",
+  "native_microphone_encode_fnv1a64": "0xfb398b11b05ea78d",
+  "host_decode_sha256": "a5abfc1d5cb4621f3187e38ed76dbdedf69b74b3fc3d2cff37149a2266263ad1",
+  "host_encode_sha256": "ccefeaec931761dc5e0b7bc12ada20c99295f663e3fd63febdc4c2a37d6085f9",
+  "native_decode_examples": [
+    [
+      0,
+      -32000
+    ],
+    [
+      1,
+      -30632
+    ],
+    [
+      63,
+      -1948
+    ],
+    [
+      127,
+      -2
+    ],
+    [
+      128,
+      2
+    ],
+    [
+      192,
+      1948
+    ],
+    [
+      254,
+      30632
+    ],
+    [
+      255,
+      32000
+    ]
+  ],
+  "native_encode_examples": [
+    [
+      -32768,
+      0
+    ],
+    [
+      -32000,
+      0
+    ],
+    [
+      -1,
+      125
+    ],
+    [
+      0,
+      130
+    ],
+    [
+      1,
+      130
+    ],
+    [
+      32000,
+      255
+    ],
+    [
+      32767,
+      255
+    ]
+  ]
+}
